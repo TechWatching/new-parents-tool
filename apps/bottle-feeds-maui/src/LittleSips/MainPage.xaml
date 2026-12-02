@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LittleSips.MainPage"
+    x:Name="Root"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:core="clr-namespace:LittleSips.Core;assembly=LittleSips.Core"
+    xmlns:vm="clr-namespace:LittleSips.ViewModels"
+    x:DataType="vm:MainViewModel"
+    BackgroundColor="{StaticResource CanvasColor}"
+    Title="{Binding TitleText}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24,20,48" Spacing="18" MaximumWidthRequest="720">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                <VerticalStackLayout Spacing="3">
+                    <Label Text="{Binding TitleText}" Style="{StaticResource PageTitle}" />
+                    <Label Text="{Binding SubtitleText}" Style="{StaticResource MutedText}" />
+                </VerticalStackLayout>
+                <Picker
+                    Grid.Column="1"
+                    ItemsSource="{Binding Languages}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding SelectedLanguage}"
+                    WidthRequest="116"
+                    SemanticProperties.Description="Language" />
+            </Grid>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding SummaryText}" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{Binding SummaryLine}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource InkColor}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding LatestWeightText}" Style="{StaticResource Caption}" />
+                            <Label Text="{Binding LatestWeight}" FontSize="18" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="{Binding DailyGuideText}" Style="{StaticResource Caption}" />
+                            <Label Text="{Binding DailyGuide}" FontSize="18" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="12">
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{Binding FeedText}" Style="{StaticResource SectionTitle}" />
+                        <Entry Placeholder="{Binding AmountLabel}" Text="{Binding AmountText}" Keyboard="Numeric" MaxLength="4" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <DatePicker Date="{Binding FeedDate}" />
+                            <TimePicker Grid.Column="1" Time="{Binding FeedTime}" />
+                        </Grid>
+                        <Editor Placeholder="{Binding CommentLabel}" Text="{Binding Comment}" MaxLength="160" AutoSize="TextChanges" />
+                        <Button Text="{Binding SaveFeedText}" Command="{Binding AddFeedCommand}" Style="{StaticResource PrimaryButton}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{Binding WeightTextLabel}" Style="{StaticResource SectionTitle}" />
+                        <Entry Placeholder="{Binding KilogramsLabel}" Text="{Binding WeightText}" Keyboard="Numeric" MaxLength="6" />
+                        <DatePicker Date="{Binding WeightDate}" />
+                        <Button Text="{Binding SaveWeightText}" Command="{Binding AddWeightCommand}" Style="{StaticResource SecondaryButton}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding TrendsText}" Style="{StaticResource SectionTitle}" />
+                    <GraphicsView x:Name="TrendChart" HeightRequest="190" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding HistoryText}" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{Binding NoFeedsText}" IsVisible="{Binding HasNoFeeds}" Style="{StaticResource MutedText}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Feeds}" Spacing="0">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="core:Feed">
+                                <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,10" ColumnSpacing="6">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Amount, StringFormat='{}{0} ml'}" FontAttributes="Bold" />
+                                        <Label Text="{Binding OccurredAt, StringFormat='{}{0:g}'}" Style="{StaticResource Caption}" />
+                                        <Label Text="{Binding Comment}" Style="{StaticResource MutedText}" />
+                                    </VerticalStackLayout>
+                                    <Button
+                                        Grid.Column="1"
+                                        Text="{Binding BindingContext.EditText, Source={x:Reference Root}}"
+                                        Command="{Binding BindingContext.EditFeedCommand, Source={x:Reference Root}}"
+                                        CommandParameter="{Binding .}"
+                                        Style="{StaticResource TextButton}" />
+                                    <Button
+                                        Grid.Column="2"
+                                        Text="{Binding BindingContext.DeleteText, Source={x:Reference Root}}"
+                                        Command="{Binding BindingContext.DeleteFeedCommand, Source={x:Reference Root}}"
+                                        CommandParameter="{Binding .}"
+                                        Style="{StaticResource TextButton}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource LineColor}" Margin="0,4" />
+                    <Label Text="{Binding NoWeightsText}" IsVisible="{Binding HasNoWeights}" Style="{StaticResource MutedText}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Weights}" Spacing="0">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="core:Weight">
+                                <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,10" ColumnSpacing="6">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Kilograms, StringFormat='{}{0:0.###} kg'}" FontAttributes="Bold" />
+                                        <Label Text="{Binding OccurredAt, StringFormat='{}{0:g}'}" Style="{StaticResource Caption}" />
+                                    </VerticalStackLayout>
+                                    <Button
+                                        Grid.Column="1"
+                                        Text="{Binding BindingContext.EditText, Source={x:Reference Root}}"
+                                        Command="{Binding BindingContext.EditWeightCommand, Source={x:Reference Root}}"
+                                        CommandParameter="{Binding .}"
+                                        Style="{StaticResource TextButton}" />
+                                    <Button
+                                        Grid.Column="2"
+                                        Text="{Binding BindingContext.DeleteText, Source={x:Reference Root}}"
+                                        Command="{Binding BindingContext.DeleteWeightCommand, Source={x:Reference Root}}"
+                                        CommandParameter="{Binding .}"
+                                        Style="{StaticResource TextButton}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding DataText}" Style="{StaticResource SectionTitle}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button Text="{Binding ExportText}" Command="{Binding ExportCommand}" Style="{StaticResource SecondaryButton}" />
+                        <Button Grid.Column="1" Text="{Binding ImportText}" Command="{Binding ImportCommand}" Style="{StaticResource SecondaryButton}" />
+                    </Grid>
+                    <Button Text="{Binding ReportText}" Clicked="OnShareReportClicked" Style="{StaticResource PrimaryButton}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}" IsVisible="{Binding IsCloudConfigured}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding CloudText}" Style="{StaticResource SectionTitle}" />
+                    <Entry Placeholder="{Binding EmailLabel}" Text="{Binding Email}" Keyboard="Email" />
+                    <Button Text="{Binding MagicLinkText}" Command="{Binding SendMagicLinkCommand}" Style="{StaticResource SecondaryButton}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8" IsVisible="{Binding IsSignedIn}">
+                        <Button Text="{Binding SyncText}" Command="{Binding SyncCommand}" Style="{StaticResource PrimaryButton}" />
+                        <Button Grid.Column="1" Text="{Binding SignOutText}" Command="{Binding SignOutCommand}" Style="{StaticResource TextButton}" />
+                    </Grid>
+                    <Button
+                        Text="{Binding DeleteCloudText}"
+                        Command="{Binding DeleteCloudDataCommand}"
+                        IsVisible="{Binding IsSignedIn}"
+                        Style="{StaticResource TextButton}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource CoralColor}" />
+            <Label Text="{Binding StatusMessage}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -34,6 +34,10 @@ vp run --filter bottle-feeds test:unit -- --run
 vp run --recursive build
 ```
 
+The native Android client lives in `apps/bottle-feeds-maui`. See its
+[development and release guide](apps/bottle-feeds-maui/README.md) for the
+.NET 10, Android SDK, Supabase callback, signing, AAB, and APK setup.
+
 ## Agent primitives
 
 Agent-facing primitives live in `.github`: always-attached rules in

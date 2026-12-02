@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LittleSips.Core/LittleSips.Core.csproj" />
+    <Project Path="src/LittleSips/LittleSips.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LittleSips.Android.UiTests/LittleSips.Android.UiTests.csproj" />
+    <Project Path="tests/LittleSips.Core.Tests/LittleSips.Core.Tests.csproj" />
+  </Folder>
+</Solution>

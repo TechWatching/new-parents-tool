@@ -1,7 +1,13 @@
 node_modules/
 dist/
+bin/
+obj/
 *.tsbuildinfo
 test-results/
 .playwright-cli/
 apm_modules/
 .agents/
+.impeccable/
+*.keystore
+*.jks
+apps/bottle-feeds-maui/src/LittleSips/Resources/Raw/appsettings.local.json
